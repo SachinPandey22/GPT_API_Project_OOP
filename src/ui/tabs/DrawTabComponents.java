@@ -12,8 +12,8 @@ public class DrawTabComponents {
     public DrawTabComponents() {
         // Initialize shared components
         modelField = new JTextField("dall-e-2", 20);
-        promptField = new JTextField("A sunset over San Marcos river", 30);
-        userField = new JTextField("YourNetID", 20); // Replace "YourNetID" with your actual NETID
+        promptField = new JTextField("A student attending OOP class", 30);
+        userField = new JTextField("ihn10", 20); 
 
         responseArea = TextAreaMaker.createWrappedTextArea("", 8, 40);
         responseArea.setEditable(false);
