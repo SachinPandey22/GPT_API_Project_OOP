@@ -2,9 +2,10 @@ package ui.panels;
 
 import java.awt.*;
 import javax.swing.*;
-import listeners.SendDrawRequestButtonListener;
 
 public class DrawContentPanel extends AbstractContentPanel {
+    private JButton sendButton;
+
     public DrawContentPanel(
             JTextField modelField,
             JTextField promptField,
@@ -22,11 +23,18 @@ public class DrawContentPanel extends AbstractContentPanel {
         addLabelAndTextComponent("Prompt:", promptField, gbc, row++);
         addLabelAndTextComponent("User (NetID):", userField, gbc, row++);
 
-        // Create a send-draw listener
-        SendDrawRequestButtonListener listener = new SendDrawRequestButtonListener(
-                modelField, promptField, userField, responseArea, apiKey);
+        sendButton = new JButton("Send Draw Request");
+        gbc.gridx = 0;
+        gbc.gridy = row;
+        gbc.gridwidth = 2;
+        add(sendButton, gbc);
+        row++;
 
-        addButton("Send Draw Request", listener, gbc, row++);
         addLabelAndTextComponent("Image URL Response:", responseArea, gbc, row++);
+    }
+
+    // Expose the button to DrawTab.java
+    public JButton getSendButton() {
+        return sendButton;
     }
 }
