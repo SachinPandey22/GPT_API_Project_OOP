@@ -2,48 +2,31 @@ package ui.panels;
 
 import java.awt.*;
 import javax.swing.*;
+import listeners.SendDrawRequestButtonListener;
 
 public class DrawContentPanel extends AbstractContentPanel {
-    private JTextField promptField;
-    private JTextField modelField;
-    private JButton sendButton;
-    private JLabel imageLabel;
+    public DrawContentPanel(
+            JTextField modelField,
+            JTextField promptField,
+            JTextField userField,
+            JTextArea responseArea,
+            String apiKey) {
 
-    public DrawContentPanel() {
-        promptField = new JTextField(20);
-        modelField = new JTextField(20);
-        sendButton = new JButton("Send Draw Request");
-        imageLabel = new JLabel();
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(5, 5, 5, 5); // Add padding around components
+        gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        JPanel inputPanel = new JPanel();
-        inputPanel.setLayout(new BoxLayout(inputPanel, BoxLayout.Y_AXIS));
+        int row = 0;
 
-        inputPanel.add(new JLabel("Enter prompt:"));
-        inputPanel.add(promptField);
+        addLabelAndTextComponent("Model (dall-e-2 or dall-e-3):", modelField, gbc, row++);
+        addLabelAndTextComponent("Prompt:", promptField, gbc, row++);
+        addLabelAndTextComponent("User (NetID):", userField, gbc, row++);
 
-        inputPanel.add(new JLabel("Enter model (dall-e-2 or dall-e-3):"));
-        inputPanel.add(modelField);
+        // Create a send-draw listener
+        SendDrawRequestButtonListener listener = new SendDrawRequestButtonListener(
+                modelField, promptField, userField, responseArea, apiKey);
 
-        inputPanel.add(sendButton);
-
-        setLayout(new BorderLayout());
-        add(inputPanel, BorderLayout.NORTH);
-        add(imageLabel, BorderLayout.CENTER);
-    }
-
-    public JTextField getPromptField() {
-        return promptField;
-    }
-
-    public JTextField getModelField() {
-        return modelField;
-    }
-
-    public JButton getSendButton() {
-        return sendButton;
-    }
-
-    public JLabel getImageLabel() {
-        return imageLabel;
+        addButton("Send Draw Request", listener, gbc, row++);
+        addLabelAndTextComponent("Image URL Response:", responseArea, gbc, row++);
     }
 }

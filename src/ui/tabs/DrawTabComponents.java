@@ -1,15 +1,37 @@
 package ui.tabs;
 
-import ui.panels.DrawContentPanel;
+import javax.swing.*;
+import utilities.TextAreaMaker;
 
 public class DrawTabComponents {
-    private final DrawContentPanel drawContentPanel;
+    private JTextField modelField;
+    private JTextField promptField;
+    private JTextField userField;
+    private JTextArea responseArea;
 
     public DrawTabComponents() {
-        drawContentPanel = new DrawContentPanel();
+        // Initialize shared components
+        modelField = new JTextField("dall-e-2", 20);
+        promptField = new JTextField("A sunset over San Marcos river", 30);
+        userField = new JTextField("YourNetID", 20); // Replace "YourNetID" with your actual NETID
+
+        responseArea = TextAreaMaker.createWrappedTextArea("", 8, 40);
+        responseArea.setEditable(false);
     }
 
-    public DrawContentPanel getDrawContentPanel() {
-        return drawContentPanel;
+    public JTextField getModelField() {
+        return modelField;
+    }
+
+    public JTextField getPromptField() {
+        return promptField;
+    }
+
+    public JTextField getUserField() {
+        return userField;
+    }
+
+    public JTextArea getResponseArea() {
+        return responseArea;
     }
 }

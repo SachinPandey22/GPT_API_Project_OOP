@@ -1,57 +1,42 @@
 package apiOperations;
 
-import utilities.EnvReader;
-
-import java.io.IOException;
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 public class DrawCompletions extends AbstractOpenAIRequest {
-    private final String prompt;
-    private final String model;
+    private String prompt;
+    private String user; // your NETID or system username
 
-    public DrawCompletions(String prompt, String model) {
+    public DrawCompletions(String apiKey, String model, String prompt, String user) {
+        super(apiKey, model); // Pass apiKey and model to the abstract class constructor
         this.prompt = prompt;
-        this.model = model;
+        this.user = user;
     }
 
-    public String generateImage() {
-        String apiKey = EnvReader.getApiKey();
-        String requestBody = String.format(
-                "{ \"prompt\": \"%s\", \"model\": \"%s\", \"size\": \"1024x1024\", \"user\": \"%s\" }",
-                prompt,
-                model,
-                System.getenv("USER") // or hardcode your NETID if needed
-        );
+    @Override
+    protected JSONObject constructRequestBody() throws JSONException {
+        JSONObject body = new JSONObject();
+        body.put("model", model);
+        body.put("prompt", prompt);
+        body.put("size", "1024x1024");
+        body.put("user", user);
 
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create("https://api.openai.com/v1/images/generations"))
-                .header("Content-Type", "application/json")
-                .header("Authorization", "Bearer " + apiKey)
-                .POST(HttpRequest.BodyPublishers.ofString(requestBody))
-                .build();
+        return body;
+    }
 
-        HttpClient client = HttpClient.newHttpClient();
+    @Override
+    protected String parseResponse(String jsonResponse) {
         try {
-            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-            String responseBody = response.body();
-
-            // Extract image URL manually from response
-            int urlIndex = responseBody.indexOf("\"url\":\"");
-            if (urlIndex != -1) {
-                int urlStart = urlIndex + 7;
-                int urlEnd = responseBody.indexOf("\"", urlStart);
-                return responseBody.substring(urlStart, urlEnd).replace("\\/", "/");
+            JSONObject json = new JSONObject(jsonResponse);
+            JSONArray dataArray = json.getJSONArray("data");
+            if (dataArray.length() > 0) {
+                return dataArray.getJSONObject(0).getString("url");
             } else {
-                System.out.println("Image URL not found in response.");
-                return null;
+                return "No image URL found in response.";
             }
-
-        } catch (IOException | InterruptedException e) {
-            e.printStackTrace();
-            return null;
+        } catch (JSONException e) {
+            return "Unable to parse OpenAI JSON response: " + e.getMessage();
         }
     }
 }
