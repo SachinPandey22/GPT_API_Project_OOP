@@ -1,5 +1,4 @@
 import javax.swing.SwingUtilities;
-
 import ui.OpenAIapiUI;
 
 public class OpenAIapiMain {
