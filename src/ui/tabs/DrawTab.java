@@ -2,9 +2,9 @@ package ui.tabs;
 
 import java.awt.*;
 import javax.swing.*;
+import listeners.SendDrawRequestButtonListener;
 import ui.panels.DrawContentPanel;
 import ui.panels.ImagePanel;
-import listeners.SendDrawRequestButtonListener;
 
 public class DrawTab extends AbstractCreateTab {
     private final JTextField modelField;
@@ -29,6 +29,8 @@ public class DrawTab extends AbstractCreateTab {
         // Step 1: Image panel at the top
         ImagePanel imagePanel = new ImagePanel();
         imagePanel.setPreferredSize(new Dimension(400, 380));
+        imagePanel.setImageFromUrl(getClass().getClassLoader().getResource("resources/MyOwnImage.png").toString());
+
         drawPanel.add(imagePanel, BorderLayout.NORTH);
 
         // Step 2: Draw content panel
