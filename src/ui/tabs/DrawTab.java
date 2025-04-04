@@ -4,6 +4,7 @@ import java.awt.*;
 import javax.swing.*;
 import ui.panels.DrawContentPanel;
 import ui.panels.ImagePanel;
+import listeners.SendDrawRequestButtonListener;
 
 public class DrawTab extends AbstractCreateTab {
     private final JTextField modelField;
@@ -25,14 +26,23 @@ public class DrawTab extends AbstractCreateTab {
     public JPanel createTab() {
         JPanel drawPanel = new JPanel(new BorderLayout());
 
-        // Add image panel at the top
-        JPanel imagePanel = new ImagePanel();
+        // Step 1: Image panel at the top
+        ImagePanel imagePanel = new ImagePanel();
         imagePanel.setPreferredSize(new Dimension(400, 380));
         drawPanel.add(imagePanel, BorderLayout.NORTH);
 
-        // Add main content panel
-        drawPanel.add(new DrawContentPanel(modelField, promptField, userField,
-                responseArea, apiKey), BorderLayout.CENTER);
+        // Step 2: Draw content panel
+        DrawContentPanel drawContentPanel = new DrawContentPanel(
+                modelField, promptField, userField, responseArea, apiKey);
+
+        // Step 3: Listener for button, pass imagePanel
+        SendDrawRequestButtonListener listener = new SendDrawRequestButtonListener(
+                modelField, promptField, userField, responseArea, apiKey, imagePanel);
+
+        drawContentPanel.getSendButton().addActionListener(listener);
+
+        // Step 4: Add content panel to main panel
+        drawPanel.add(drawContentPanel, BorderLayout.CENTER);
 
         return drawPanel;
     }
