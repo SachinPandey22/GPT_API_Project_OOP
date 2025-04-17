@@ -1,8 +1,7 @@
 package ui;
 
-import javax.swing.*;
-
 import apiOperations.ApiKeyLoader;
+import javax.swing.*;
 import ui.tabs.ChatTab;
 import ui.tabs.ChatTabComponents;
 import ui.tabs.DrawTab;
@@ -36,9 +35,14 @@ public class OpenAIapiUI extends JFrame {
         tabbedPane.addTab("Chat", chatTab.createTab());
 
         // Add "Draw" tab
-        DrawTab drawTab = new DrawTab();
+        ui.tabs.DrawTabComponents drawComponents = new ui.tabs.DrawTabComponents();
+        DrawTab drawTab = new DrawTab(
+                drawComponents.getModelField(),
+                drawComponents.getPromptField(),
+                drawComponents.getUserField(),
+                drawComponents.getResponseArea(),
+                apiKey);
         tabbedPane.addTab("Draw", drawTab.createTab());
-
         // Add the tabbed pane to the frame
         add(tabbedPane);
 

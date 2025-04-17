@@ -1,12 +1,34 @@
 package ui.panels;
 
 import java.awt.*;
-import javax.swing.*;
 import java.net.URL;
+import javax.swing.*;
 
 public class ImagePanel extends JPanel {
+    private Image dynamicImage = null;
+    public void setImageFromUrl(String imageUrl) {
+        try {
+            dynamicImage = new ImageIcon(new URL(imageUrl)).getImage();
+            repaint();
+        } catch (Exception e) {
+            e.printStackTrace();
+            dynamicImage = null;
+        }
+    }
+    
+
     @Override
     protected void paintComponent(Graphics g) {
+        if (dynamicImage != null) {
+            double scaleFactor = (2.0 / 3) * getWidth() / dynamicImage.getWidth(null);
+            int imageWidth = (int) (scaleFactor * dynamicImage.getWidth(null));
+            int imageHeight = (int) (scaleFactor * dynamicImage.getHeight(null));
+            int imageLeftEdge = (getWidth() - imageWidth) / 2;
+            g.drawImage(dynamicImage, imageLeftEdge, 0, imageWidth, imageHeight, this);
+            setPreferredSize(new Dimension(imageWidth, imageHeight));
+            return;
+        }
+        
         super.paintComponent(g);
         try {
             // Load image from resources directory
